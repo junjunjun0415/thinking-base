@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.anthropic.com; img-src data:; base-uri 'none'; form-action 'none'">
+<title>思考ベース</title>
+<style>
+:root{--bg:#edf1ef;--panel:#f8faf9;--ink:#18231f;--sub:#53635c;--line:#c9d3ce;--mark:#a63f1f;--fill:#1d4a3c;--onfill:#f4f8f6;--hit:#f6dfd3;
+--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;--sans:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121916;--panel:#1a2320;--ink:#e3ebe7;--sub:#9db0a7;--line:#33413b;--mark:#f0936d;--fill:#8fc7b2;--onfill:#10201a;--hit:#4a2a1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);overflow-wrap:anywhere}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--mark);outline-offset:3px;border-radius:3px}
+[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;padding:16px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
+h1{font:600 20px/1.4 var(--serif);margin:0}
+nav{display:flex;gap:4px}
+nav button{padding:6px 14px;border-radius:6px;color:var(--sub);font-size:15px}
+nav button[aria-current=page]{background:var(--panel);color:var(--ink);font-weight:600}
+#stat{margin-left:auto;color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:0 auto;padding:40px clamp(16px,4vw,48px) 120px}
+h2{font:600 28px/1.5 var(--serif);margin:0 0 20px;text-wrap:balance}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;max-width:760px}
+.box:focus-within{border-color:var(--fill)}
+textarea{width:100%;border:0;background:none;resize:vertical;min-height:76px;font:18px/1.8 var(--serif);outline:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.modes{display:flex;flex-wrap:wrap;gap:4px 18px;border:0;margin:0;padding:0;font-size:14px}
+.modes label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.modes input{accent-color:var(--fill);margin:0}
+.go{background:var(--fill);color:var(--onfill);border-radius:7px;padding:7px 22px;font-weight:600}
+.go:disabled{opacity:.45;cursor:default}
+.eg{margin:20px 0 0;padding:0;list-style:none;max-width:760px}
+.eg button{display:block;width:100%;text-align:left;padding:10px 4px;border-bottom:1px solid var(--line);font-family:var(--serif)}
+.eg button:hover{color:var(--mark)}
+.turn{padding:0 0 40px;margin:0 0 40px;border-bottom:1px solid var(--line)}
+.turn h3{grid-column:1/-1;font:600 23px/1.6 var(--serif);margin:0 0 8px;white-space:pre-wrap;max-width:36em}
+.ans{max-width:40em}
+.ans p,.ans ul{margin:0 0 1em}.ans ul{padding-left:1.3em}
+.conf{color:var(--sub);font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.err{color:var(--mark)}
+.tools{display:flex;gap:20px;font-size:14px;color:var(--sub)}
+.link{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);min-height:32px}
+.link:hover{color:var(--ink);text-decoration-color:currentColor}
+.base{display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:24px;align-self:start;font-size:14px;max-height:calc(100vh - 48px);overflow:auto}
+.toc button{display:block;padding:5px 0;color:var(--sub);text-align:left}.toc button:hover{color:var(--ink)}
+.theme{margin:0 0 64px;scroll-margin-top:24px}
+.item{padding:20px 0;border-top:1px solid var(--line);max-width:46em}
+.item h3{font:600 18px/1.6 var(--serif);margin:0 0 6px}
+.item p{margin:0 0 10px}
+blockquote{margin:6px 0 0;color:var(--sub);font:15px/1.8 var(--serif)}
+blockquote time{font:12px var(--sans);margin-left:8px;white-space:nowrap}
+.note{color:var(--sub);font-size:14px}
+@media(max-width:900px){main{padding-top:28px}.turn,.base{grid-template-columns:minmax(0,1fr);gap:20px}.toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:0 16px}#stat{margin-left:0;width:100%}h2{font-size:24px}}
+.lock{max-width:460px;margin:8vh auto 0}.fld{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:11px 14px;margin:6px 0 14px;font-size:16px}.key{max-width:760px;margin-top:28px}summary{cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>思考ベース</h1>
+<nav aria-label="ページ" hidden><button data-v="ask" aria-current="page">聞く</button><button data-v="base">考えの一覧</button></nav><span id="stat"></span></header>
+<main>
+<form class="lock" id="lock"><h2>パスワードを入力</h2>
+<input type="text" name="username" value="thinking-base" autocomplete="username" hidden>
+<input class="fld" id="pw" type="password" autocomplete="current-password" aria-label="パスワード" required>
+<button class="go" id="open">開く</button><p class="err" id="lmsg" role="alert"></p></form>
+<section id="ask" hidden><div id="log"></div><h2 id="lead">何について考えますか</h2>
+<form class="box" id="form"><textarea id="q" aria-label="質問" maxlength="2000"></textarea>
+<div class="row"><fieldset class="modes" aria-label="答え方"><label><input type="radio" name="mode" value="self" checked>私として答える</label><label><input type="radio" name="mode" value="counter">私に反論する</label></fieldset><button class="go" id="go">聞く</button></div></form>
+<details class="key" id="kd"><summary>APIキーの設定</summary>
+<p class="note">AnthropicのAPIキーを使って答えます。料金はそのキーに請求されます。キーは同じパスワードで暗号化して、この端末のブラウザにだけ保存します。</p>
+<form id="kf"><input class="fld" id="k" type="password" autocomplete="off" aria-label="APIキー" placeholder="sk-ant-..."><div class="tools"><button class="go">保存</button><button type="button" class="link" id="kdel">この端末から削除</button></div></form><p class="note" id="kmsg" role="status"></p></details></section>
+<section id="base" hidden></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const un=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),SK='thinking-base-key';
+const CRISIS=/死にたい|消えたい|自殺|希死念慮|生きる(必要|価値|意味)(性)?(は|が|も)?(ない|無い|ある)|生きてる価値|自傷/;
+const HELP=`ここは、過去の自分の言葉で返すよりも、いま人と話してほしいところです。
+一人で抱えず、信頼できる人か窓口に今の状態をそのまま伝えてください。
+- よりそいホットライン：0120-279-338（24時間・無料）
+- #いのちSOS：0120-061-338（無料）
+- いま身の危険を感じるときは 119 か 110`;
+let key,D,api='',turns=[],busy=null;
+$('#lock').onsubmit=async e=>{e.preventDefault();const b=$('#open'),m=$('#lmsg');b.disabled=true;m.textContent='';b.textContent='開いています';
+  try{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error(r.status===404?'データがまだ公開されていません。':'データを読み込めませんでした。');
+    const j=await r.json(),s=crypto.subtle;
+    key=await s.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(j.salt),iterations:j.iter},await s.importKey('raw',new TextEncoder().encode($('#pw').value.normalize('NFKC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+    let p;try{p=await s.decrypt({name:'AES-GCM',iv:un(j.iv)},key,un(j.ct))}catch{throw Error('パスワードが違います。')}
+    D=JSON.parse(new TextDecoder().decode(p));$('#pw').value='';$('#lock').hidden=true;$('nav').hidden=false;$('#ask').hidden=false;$('#stat').textContent=D.updated+' 更新';drawBase();
+    try{const [i,c]=localStorage.getItem(SK).split('.');api=new TextDecoder().decode(await s.decrypt({name:'AES-GCM',iv:un(i)},key,un(c)))}catch{}
+    $('#kd').open=!api;if(api)$('#kmsg').textContent='保存済みです。';$('#q').focus();
+  }catch(x){m.textContent=x instanceof TypeError?'データを読み込めませんでした。':x.message}b.disabled=false;b.textContent='開く'};
+$('#kf').onsubmit=async e=>{e.preventDefault();const v=$('#k').value.trim();if(!v)return;const iv=crypto.getRandomValues(new Uint8Array(12));api=v;$('#k').value='';
+  try{localStorage.setItem(SK,b64(iv)+'.'+b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(v))));$('#kmsg').textContent='保存しました。'}catch{$('#kmsg').textContent='保存できないため、このページを閉じるまで使います。'}};
+$('#kdel').onclick=()=>{api='';try{localStorage.removeItem(SK)}catch{}$('#kmsg').textContent='削除しました。'};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{for(const s of ['ask','base'])$('#'+s).hidden=s!==b.dataset.v;document.querySelectorAll('nav button').forEach(x=>x===b?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));scrollTo(0,0)});
+function drawBase(){const w=el('div','base'),toc=el('div','toc'),body=el('div');w.append(toc,body);$('#base').append(w);let s,a;
+  for(const l of D.base.split('\n')){let m;
+    if(m=l.match(/^## (.+)/)){const t=s=el('section','theme');s.append(el('h2','',m[1]));const b=el('button','',m[1]);b.onclick=()=>t.scrollIntoView();toc.append(b);body.append(s);a=null}
+    else if((m=l.match(/^### (.+)/))&&s){a=el('div','item');a.append(el('h3','',m[1]));s.append(a)}
+    else if(a&&(m=l.match(/^> (.+?)(?: — (\d{4}-\d\d-\d\d))?$/))){const q=el('blockquote','','「'+m[1].replace(/。$/,'')+'」');if(m[2])q.append(el('time','',m[2]));a.append(q)}
+    else if(a&&l.trim())a.append(el('p','',l.trim()))}}
+function render(o,text){o.replaceChildren();let ul;for(const l of text.split('\n')){const s=l.trim();if(!s){ul=null;continue}
+  const m=s.match(/^[-・*]\s+(.*)/),put=(p,t)=>t.split(/(\*\*[^*]+\*\*)/).forEach(x=>p.append(/^\*\*/.test(x)?el('strong','',x.slice(2,-2)):x));
+  if(m){if(!ul)o.append(ul=el('ul'));const li=el('li');put(li,m[1]);ul.append(li)}else{ul=null;const p=el('p',/^\**確度/.test(s)?'conf':'');put(p,s);o.append(p)}}}
+const MSG={401:'APIキーが正しくありません。設定を確認してください。',403:'このAPIキーでは使えません。',429:'利用が集中しているか、上限に達しています。少し待ってください。',529:'Claudeが混み合っています。少し待ってください。'};
+async function ask(q,mode){q=q.trim();if(busy||!q)return;const crisis=CRISIS.test(q);if(!api&&!crisis){$('#kd').open=true;$('#kmsg').textContent='先にAPIキーを保存してください。';$('#k').focus();return false}
+  const box=el('article','turn'),o=el('div','ans');box.append(el('h3','',q),o);$('#log').append(box);$('#lead').textContent='続けて聞く';
+  if(crisis){render(o,HELP);return}
+  busy=new AbortController();$('#go').textContent='止める';o.append(el('p','note','考えています'));box.scrollIntoView();let a='',err='',stop='';
+  try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:busy.signal,headers:{'content-type':'application/json','x-api-key':api,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:16000,stream:true,output_config:{effort:'low'},system:D.rules+'\n\n<思考ベース>\n'+D.base+'\n</思考ベース>',
+        messages:[...turns.slice(-3).flatMap(t=>[{role:'user',content:t.q},{role:'assistant',content:t.a}]),{role:'user',content:'今日は'+new Date().toLocaleDateString('sv')+'。今回の立場：'+D.modes[mode]+'\n\n問い：'+q}]})});
+    if(!r.ok){let m='';try{m=(await r.json()).error.message}catch{}throw Error(MSG[r.status]||'回答を作れませんでした。'+m)}
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+    for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const ls=buf.split('\n');buf=ls.pop();
+      for(const l of ls){if(!l.startsWith('data:'))continue;const j=JSON.parse(l.slice(5));
+        if(j.type==='content_block_delta'&&j.delta.type==='text_delta'){a+=j.delta.text;render(o,a)}
+        if(j.type==='message_delta')stop=j.delta.stop_reason||stop;if(j.type==='error')throw Error('途中で失敗しました。'+(j.error?.message||''))}}
+    if(stop==='refusal')err='この質問には答えられませんでした。';else if(stop!=='end_turn')err='回答が途中で切れました。';
+  }catch(x){err=x.name==='AbortError'?'止めました。':x instanceof TypeError?'Claudeに接続できませんでした。通信を確認してください。':x.message}
+  if(!a)o.replaceChildren();if(err)o.append(el('p','err',err));else turns.push({q,a});
+  const t=el('div','tools'),b=el('button','link',err?'もう一度聞く':mode==='self'?'反論を聞く':'私として答える');b.onclick=()=>ask(q,err?mode:mode==='self'?'counter':'self');t.append(b);box.append(t);busy=null;$('#go').textContent='聞く'}
+$('#form').onsubmit=async e=>{e.preventDefault();if(busy)return busy.abort();const q=$('#q').value,p=ask(q,$('[name=mode]:checked').value);if(busy||CRISIS.test(q))$('#q').value='';await p};
+$('#q').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!e.isComposing&&!busy){e.preventDefault();$('#form').requestSubmit()}};
+</script>
+</body>
+</html>
